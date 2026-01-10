@@ -12,7 +12,7 @@ WorldInfo {
 }
 Viewpoint {
   orientation -0.3718171524084895 -0.11726675761807528 0.920869433053669 3.706903255785043
-  position 1.7483931840718845 1.2701664687979481 1.965968373123659
+  position 1.9205972125040087 1.39078679252684 2.168820147535881
 }
 TexturedBackground {
 }
@@ -392,8 +392,8 @@ DEF SOCCER_FIELD Solid {
   locked TRUE
 }
 DEF BALL Robot {
-  translation -0.00878554 0.0770576 0.0208079
-  rotation 0.7071067811865474 0.7071067811865475 0 -2.62318
+  translation -0.3 -0.3 0.020921511645067822
+  rotation 0.8199320611482158 -0.0015144470489431633 -0.5724588383031347 0.4835741160188103
   children [
     DEF FOOTBALL_SHAPE Shape {
       appearance PBRAppearance {
@@ -439,14 +439,15 @@ DEF BALL Robot {
   ]
   controller "rcj_soccer_ball"
   synchronization FALSE
+  linearVelocity 0 0 6.530481030906113e-08
 }
 DEF B1 Robot {
-  translation 0.369438 0.409009 0.0374016
-  rotation 1.0823634158639528e-06 1.0483773613787562e-06 -0.9999999999988647 1.6026953071807208
+  translation -0.14375863531819819 -0.25637903825480296 0.037530414984342814
+  rotation 0.0007494560907236381 0.00014161957337727527 -0.99999970912969 2.7711453676402558
   children [
     HingeJoint {
       jointParameters HingeJointParameters {
-        position -7.771629997904354e-09
+        position 1126.4197776410895
         axis 0 1 0
         anchor 0 -0.045 -0.0176
       }
@@ -460,7 +461,7 @@ DEF B1 Robot {
       ]
       endPoint Solid {
         translation 0 -0.045 -0.0176
-        rotation -3.337240149329015e-15 -6.254334002834076e-15 1 1.5707999999999998
+        rotation -0.6055722622856736 -0.6055700378986352 -0.516301427801296 4.094796741865475
         children [
           Pose {
             rotation -0.5771969549958951 0.5776567755050862 -0.5771969549958951 2.0939354039397986
@@ -489,11 +490,13 @@ DEF B1 Robot {
           density -1
           mass 0.005
         }
+        linearVelocity -0.13034343017985078 -0.0505992208549816 -3.557095685672885e-05
+        angularVelocity 2.5293184806098035 -6.5180949486126725 0.0020935738474200873
       }
     }
     HingeJoint {
       jointParameters HingeJointParameters {
-        position -7.74663356251063e-09
+        position 1226.056873323996
         axis 0 1 0
         anchor 0 0.045 -0.0176
       }
@@ -507,7 +510,7 @@ DEF B1 Robot {
       ]
       endPoint Solid {
         translation 0 0.045 -0.0176
-        rotation -6.410229215105164e-15 -3.362702725970239e-15 1 1.5707996938995745
+        rotation -0.37603037646973875 -0.3760291103382353 -0.846878541557325 4.546947538688934
         children [
           Pose {
             rotation -0.5771969549958951 0.5776567755050862 -0.5771969549958951 2.0939354039397986
@@ -542,6 +545,8 @@ DEF B1 Robot {
           ]
         }
         physics USE WHEEL_PHYSICS
+        linearVelocity -0.1303469712775725 -0.050496420779728865 -3.463243024994814e-05
+        angularVelocity 2.533142042749136 -6.5166100108505125 -0.0009520645862621642
       }
     }
     DEF BLUE_ROBOT_SHAPE Shape {
@@ -701,14 +706,16 @@ DEF B1 Robot {
   }
   controller "rcj_soccer_team_blue"
   synchronization FALSE
+  linearVelocity -0.13021002094531303 -0.05049491947121762 -0.00011212988866510527
+  angularVelocity -0.0030458979904076575 0.007786934199131578 0.0004154392305247539
 }
 DEF B2 Robot {
-  translation -0.227682 0.452902 0.0373044
-  rotation -1.60589e-06 -5.64273e-07 1 -1.4683653071795861
+  translation 0.00017309308754123194 -0.0004744585064315839 0.037321534193045264
+  rotation -0.00037291161484461003 -0.0005553279088684851 -0.9999997762738956 1.569644688962159
   children [
     HingeJoint {
       jointParameters HingeJointParameters {
-        position -7.771629997904354e-09
+        position 1523.4422301787192
         axis 0 1 0
         anchor 0 -0.045 -0.0176
       }
@@ -722,7 +729,7 @@ DEF B2 Robot {
       ]
       endPoint Solid {
         translation 0 -0.045 -0.0176
-        rotation -3.337240149329015e-15 -6.254334002834076e-15 1 1.5707999999999998
+        rotation 0.7047569247964619 0.7047543360844846 0.08148007561085983 2.978992298207055
         children [
           Pose {
             rotation -0.5771969549958951 0.5776567755050862 -0.5771969549958951 2.0939354039397986
@@ -751,11 +758,13 @@ DEF B2 Robot {
           density -1
           mass 0.005
         }
+        linearVelocity 2.8092913299104788e-05 -7.745150061020046e-05 0.0015848120979858678
+        angularVelocity 0.0038724888316452235 0.0014231424907892726 -1.411184713315617e-06
       }
     }
     HingeJoint {
       jointParameters HingeJointParameters {
-        position -7.74663356251063e-09
+        position 1677.9636954444838
         axis 0 1 0
         anchor 0 0.045 -0.0176
       }
@@ -769,7 +778,7 @@ DEF B2 Robot {
       ]
       endPoint Solid {
         translation 0 0.045 -0.0176
-        rotation -6.410229215105164e-15 -3.362702725970239e-15 1 1.5707996938995745
+        rotation -0.17304214487087136 -0.17304156222084002 -0.969594262484396 4.681512939202565
         children [
           Pose {
             rotation -0.5771969549958951 0.5776567755050862 -0.5771969549958951 2.0939354039397986
@@ -804,6 +813,8 @@ DEF B2 Robot {
           ]
         }
         physics USE WHEEL_PHYSICS
+        linearVelocity 2.8828835832994738e-05 -7.744512859074463e-05 0.001457139331782067
+        angularVelocity 0.00387248862897307 0.001423126787536907 -1.4113151657975237e-06
       }
     }
     DEF BLUE_ROBOT_SHAPE Shape {
@@ -960,14 +971,16 @@ DEF B2 Robot {
   physics USE ROBOT_PHYSICS
   controller "rcj_soccer_team_blue"
   synchronization FALSE
+  linearVelocity 5.3500701704459464e-05 -0.00014559691001982472 0.0015204734590484768
+  angularVelocity 0.0038724887880662575 0.0014231346835692858 -1.4110875748859782e-06
 }
 DEF B3 Robot {
-  translation 0.0646362 0.431265 0.0373044
-  rotation -1.24817e-06 1.20797e-06 -1 1.53191
+  translation -0.13586577893542945 -0.15577436867752478 0.0375615390837641
+  rotation 0.012071505532786938 0.005122346212367965 -0.9999140164651422 2.339851719233391
   children [
     HingeJoint {
       jointParameters HingeJointParameters {
-        position -7.771629997904354e-09
+        position 1989.2999373388368
         axis 0 1 0
         anchor 0 -0.045 -0.0176
       }
@@ -981,7 +994,7 @@ DEF B3 Robot {
       ]
       endPoint Solid {
         translation 0 -0.045 -0.0176
-        rotation -3.337240149329015e-15 -6.254334002834076e-15 1 1.5707999999999998
+        rotation 0.6864985104440176 0.6864959887988189 -0.23967280304881738 3.6120621503309667
         children [
           Pose {
             rotation -0.5771969549958951 0.5776567755050862 -0.5771969549958951 2.0939354039397986
@@ -1010,11 +1023,13 @@ DEF B3 Robot {
           density -1
           mass 0.005
         }
+        linearVelocity -0.10995359971696975 -0.11392939241388504 -7.367126369671249e-05
+        angularVelocity 5.695418010987051 -5.498757571346159 0.006859145998711316
       }
     }
     HingeJoint {
       jointParameters HingeJointParameters {
-        position -7.74663356251063e-09
+        position 2034.7422687967676
         axis 0 1 0
         anchor 0 0.045 -0.0176
       }
@@ -1028,7 +1043,7 @@ DEF B3 Robot {
       ]
       endPoint Solid {
         translation 0 0.045 -0.0176
-        rotation -6.410229215105164e-15 -3.362702725970239e-15 1 1.5707996938995745
+        rotation -0.43544167732172134 -0.43544021114648024 0.7878974350560829 1.8069606469743535
         children [
           Pose {
             rotation -0.5771969549958951 0.5776567755050862 -0.5771969549958951 2.0939354039397986
@@ -1063,6 +1078,8 @@ DEF B3 Robot {
           ]
         }
         physics USE WHEEL_PHYSICS
+        linearVelocity -0.11031369994800119 -0.11365861495100722 -7.339255634002428e-05
+        angularVelocity 5.683426276202192 -5.511149453326937 -0.009064432516677684
       }
     }
     DEF BLUE_ROBOT_SHAPE Shape {
@@ -1219,14 +1236,16 @@ DEF B3 Robot {
   physics USE ROBOT_PHYSICS
   controller "rcj_soccer_team_blue"
   synchronization FALSE
+  linearVelocity -0.12136139003131935 -0.12539350041531114 -0.0002514445829153062
+  angularVelocity 0.6587113910817248 -0.637515839087227 -0.00048009612899294995
 }
 DEF Y1 Robot {
-  translation -0.274383 -0.359359 0.0373044
-  rotation -4.81452e-07 1.47473e-06 1 1.57
+  translation 0.003224938437540592 -0.5912117977133028 0.03751604089221445
+  rotation -0.00021435584231244926 -0.00013868607863239634 0.9999999674088718 -1.9929334975863702
   children [
     HingeJoint {
       jointParameters HingeJointParameters {
-        position 8.806153362894452e-12
+        position 1295.9998536167004
         axis 0 1 0
         anchor 0 -0.045 -0.0176
       }
@@ -1239,8 +1258,8 @@ DEF Y1 Robot {
         }
       ]
       endPoint Solid {
-        translation 0 -0.045 -0.0176
-        rotation -5.723999685881397e-11 5.723978660495155e-11 -1 1.5708
+        translation -1.3674590816023607e-18 -0.044999999999999984 -0.017600000000000053
+        rotation -0.5944134516364065 0.5944112682389966 -0.5416160011522936 2.148828569424601
         children [
           Pose {
             rotation -0.5771969549958951 0.5776567755050862 -0.5771969549958951 2.0939354039397986
@@ -1269,11 +1288,13 @@ DEF Y1 Robot {
           density -1
           mass 0.005
         }
+        linearVelocity 1.2927886750640389e-11 -5.802384812367215e-12 9.355960115171122e-16
+        angularVelocity -1.274488064634053e-13 -2.7992952544933873e-13 7.447647697927247e-14
       }
     }
     HingeJoint {
       jointParameters HingeJointParameters {
-        position 8.614402906181159e-12
+        position 1471.6956946181647
         axis 0 1 0
         anchor 0 0.045 -0.0176
       }
@@ -1286,8 +1307,8 @@ DEF Y1 Robot {
         }
       ]
       endPoint Solid {
-        translation 0 0.045 -0.0176
-        rotation -5.5993618890177544e-11 5.5993413214508636e-11 -1 1.5708
+        translation 3.1709741399083067e-18 0.04499999999999993 -0.017599999999999998
+        rotation 0.5483606830124805 -0.5483586687762934 0.6313504032658703 -2.0152902307788807
         children [
           Pose {
             rotation -0.5771969549958951 0.5776567755050862 -0.5771969549958951 2.0939354039397986
@@ -1322,6 +1343,8 @@ DEF Y1 Robot {
           ]
         }
         physics USE WHEEL_PHYSICS
+        linearVelocity -1.2933908344690308e-11 5.8055349343187694e-12 -8.695694901025406e-16
+        angularVelocity 9.616895559253035e-14 2.236549099586076e-13 7.548442159783223e-14
       }
     }
     DEF YELLOW_ROBOT_SHAPE Shape {
@@ -1478,14 +1501,16 @@ DEF Y1 Robot {
   physics USE ROBOT_PHYSICS
   controller "rcj_soccer_team_yellow"
   synchronization FALSE
+  linearVelocity 2.595620185309756e-15 -1.1343769372925896e-15 -2.767814886957654e-16
+  angularVelocity 4.084491841654796e-15 2.2235701498901195e-14 7.724990782240334e-14
 }
 DEF Y2 Robot {
-  translation 0.335061 -0.346269 0.0373044
-  rotation -1.56377e-06 5.12393e-07 1 1.51127
+  translation -0.1961302370736159 -0.5942555327755247 0.0375160409996712
+  rotation 0.0002143593153819517 0.00016757528266411975 -0.9999999629843036 1.8144661315178539
   children [
     HingeJoint {
       jointParameters HingeJointParameters {
-        position 8.629983611817959e-12
+        position 1623.7855570719303
         axis 0 1 0
         anchor 0 -0.045 -0.0176
       }
@@ -1498,8 +1523,8 @@ DEF Y2 Robot {
         }
       ]
       endPoint Solid {
-        translation 0 -0.045 -0.0176
-        rotation -4.7464909864998793e-11 4.7464735516969856e-11 -1 1.5708
+        translation 5.597723201502239e-18 -0.04500000000000001 -0.0176
+        rotation -0.6992932601442373 0.6992906915016838 -0.14826147542750673 2.8472152254082843
         children [
           Pose {
             rotation -0.5771969549958951 0.5776567755050862 -0.5771969549958951 2.0939354039397986
@@ -1528,11 +1553,13 @@ DEF Y2 Robot {
           density -1
           mass 0.005
         }
+        linearVelocity 1.0909935599294082e-07 -2.591281296605104e-08 -2.923995628717015e-10
+        angularVelocity -8.139886964473337e-08 4.809701535075153e-09 -1.4005362031507132e-08
       }
     }
     HingeJoint {
       jointParameters HingeJointParameters {
-        position 8.730131650988922e-12
+        position 1522.3324312289196
         axis 0 1 0
         anchor 0 0.045 -0.0176
       }
@@ -1545,8 +1572,8 @@ DEF Y2 Robot {
         }
       ]
       endPoint Solid {
-        translation 0 0.045 -0.0176
-        rotation -4.801572408043908e-11 4.801554770916028e-11 -1 1.5708
+        translation 3.400912807412906e-18 0.04499999999999996 -0.0176
+        rotation -0.6169001221812765 0.616897856185025 -0.48874459003353293 2.23238994103696
         children [
           Pose {
             rotation -0.5771969549958951 0.5776567755050862 -0.5771969549958951 2.0939354039397986
@@ -1581,6 +1608,8 @@ DEF Y2 Robot {
           ]
         }
         physics USE WHEEL_PHYSICS
+        linearVelocity -1.0825123135202991e-07 2.8875709047299766e-08 -1.9798525031017783e-10
+        angularVelocity -8.070123240323423e-08 7.737035943540705e-09 -1.6401600868971575e-08
       }
     }
     DEF YELLOW_ROBOT_SHAPE Shape {
@@ -1737,14 +1766,16 @@ DEF Y2 Robot {
   physics USE ROBOT_PHYSICS
   controller "rcj_soccer_team_yellow"
   synchronization FALSE
+  linearVelocity 2.927417984762437e-10 3.157172128899968e-09 -8.200743550536698e-10
+  angularVelocity -7.806004661466842e-08 1.8310767303746114e-08 -5.579934883509776e-09
 }
 DEF Y3 Robot {
-  translation -0.0123017 -0.368377 0.0373044
-  rotation 1.19416e-06 1.20388e-06 1 1.58029
+  translation 0.19275727488168803 -0.5971774564244771 0.0375166004121232
+  rotation 0.00023353844020436155 0.00028311378576957954 0.9999999326531883 -1.399459204698033
   children [
     HingeJoint {
       jointParameters HingeJointParameters {
-        position -6.5218941358580196e-12
+        position 1260.9175713235768
         axis 0 1 0
         anchor 0 -0.045 -0.0176
       }
@@ -1757,8 +1788,8 @@ DEF Y3 Robot {
         }
       ]
       endPoint Solid {
-        translation 0 -0.045 -0.0176
-        rotation 3.5870417747219114e-11 -3.587028598805958e-11 -1 1.5708
+        translation -7.730569532223923e-18 -0.04499999999999999 -0.017599999999999994
+        rotation -0.6441759906945512 0.6441736245086391 0.41240469747578806 3.9238983285208047
         children [
           Pose {
             rotation -0.5771969549958951 0.5776567755050862 -0.5771969549958951 2.0939354039397986
@@ -1787,11 +1818,13 @@ DEF Y3 Robot {
           density -1
           mass 0.005
         }
+        linearVelocity 1.89988543728199e-06 -6.638518051157068e-06 -2.6490551029226113e-06
+        angularVelocity 0.0003320276965371659 9.506226981110891e-05 3.843074943184115e-06
       }
     }
     HingeJoint {
       jointParameters HingeJointParameters {
-        position -6.5139005300807185e-12
+        position 1555.7398953280494
         axis 0 1 0
         anchor 0 0.045 -0.0176
       }
@@ -1804,8 +1837,8 @@ DEF Y3 Robot {
         }
       ]
       endPoint Solid {
-        translation 0 0.045 -0.0176
-        rotation 3.582645291544395e-11 -3.582632131777597e-11 -1 1.5708
+        translation 3.9418070393616943e-17 0.04499999999999999 -0.017600000000000036
+        rotation 0.6877601773242378 -0.6877576510449801 -0.23232596048660656 2.685041549562528
         children [
           Pose {
             rotation -0.5771969549958951 0.5776567755050862 -0.5771969549958951 2.0939354039397986
@@ -1840,6 +1873,8 @@ DEF Y3 Robot {
           ]
         }
         physics USE WHEEL_PHYSICS
+        linearVelocity 1.9004779882142807e-06 -6.642737270304756e-06 -5.9184291785404914e-06
+        angularVelocity 0.00033202786548374705 9.506229168767219e-05 3.844298561498343e-06
       }
     }
     DEF YELLOW_ROBOT_SHAPE Shape {
@@ -1996,6 +2031,8 @@ DEF Y3 Robot {
   physics USE ROBOT_PHYSICS
   controller "rcj_soccer_team_yellow"
   synchronization FALSE
+  linearVelocity 3.7930089805955865e-06 -1.2483438614032498e-05 -4.367996069817101e-06
+  angularVelocity 0.00033202852135551356 9.50580280820927e-05 3.8425390637111375e-06
 }
 Robot {
   children [
@@ -2010,5 +2047,4 @@ Robot {
   ]
   controller "rcj_soccer_referee_supervisor"
   supervisor TRUE
-  synchronization TRUE
 }

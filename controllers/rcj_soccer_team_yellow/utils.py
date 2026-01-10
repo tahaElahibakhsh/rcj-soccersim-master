@@ -45,3 +45,23 @@ def moveTo(robot, goal_x, goal_y):
     robot.right_motor.setVelocity(right)
 
     return False
+
+
+def stop(robot):
+    robot.right_motor.setVelocity(0)
+    robot.right_motor.setVelocity(0)
+
+
+def moveToBall(robot):
+    if robot.is_new_ball_data():
+        gps = robot.get_gps_coordinates()
+        heading = math.degrees(robot.get_compass_heading())
+        xr, yr = gps[0], gps[1]
+
+        ball_data = robot.get_new_ball_data()
+        ball_angle = math.degrees(math.atan2(ball_data["direction"][1], ball_data["direction"][0]))
+        ball_distance = abs(0.01666666/(abs(ball_data["direction"][2])/math.sqrt(1 - ball_data["direction"][2]**2)))
+        xb = -math.sin(math.radians(ball_angle + heading)) * ball_distance + xr
+        yb = math.cos(math.radians(ball_angle + heading)) * ball_distance + yr
+
+        moveTo(robot, xb, yb)

@@ -10,5 +10,6 @@ class MyRobot3(RCJSoccerRobot):
 
         while self.robot.step(TIME_STEP) != -1:
             if self.is_new_data():
-
-                utils.moveTo(self, 0.2, -0.6)
+                utils.moveToBall(self)
+            else:
+                utils.stop(self)
