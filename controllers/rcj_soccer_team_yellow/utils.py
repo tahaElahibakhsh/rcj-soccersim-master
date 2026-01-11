@@ -54,6 +54,7 @@ def stop(robot):
 
 def moveToBall(robot):
     if robot.is_new_ball_data():
+        state = 1
         gps = robot.get_gps_coordinates()
         heading = math.degrees(robot.get_compass_heading())
         xr, yr = gps[0], gps[1]
@@ -63,8 +64,16 @@ def moveToBall(robot):
         ball_distance = abs(0.01666666/(abs(ball_data["direction"][2])/math.sqrt(1 - ball_data["direction"][2]**2)))
         xb = -math.sin(math.radians(ball_angle + heading)) * ball_distance + xr
         yb = math.cos(math.radians(ball_angle + heading)) * ball_distance + yr
-
-        moveTo(robot, xb, yb)
+        if state == 1:
+            moveTo(robot, xb, yb - 0.07)
+            if abs(xb - xr)<0.01 and abs((yb-0.15)-yr)<0.01:
+                state == 2
+        elif state == 2:
+            moveTo(robot, xb, yb)
+            if abs(xb - xr)>0.15 or abs(yb - yr)>0.15:
+                state == 1
+    else:
+        moveTo(robot,0,0)
 
 
 def goalkeeping(robot):
