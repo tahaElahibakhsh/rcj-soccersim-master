@@ -1,52 +1,27 @@
 # rcj_soccer_player controller - ROBOT B2
 
-# Feel free to import built-in libraries
-import math  # noqa: F401
-
-# You can also import scripts that you put into the folder with controller
+import math
 import utils
 from rcj_soccer_robot import RCJSoccerRobot, TIME_STEP
 
 
 class MyRobot2(RCJSoccerRobot):
     def run(self):
-        while self.robot.step(TIME_STEP) != -1:
+        state=1
+        utils.definitions(self)
+        while self.robot.step(TIME_STEP) !=-1:
             if self.is_new_data():
-                data = self.get_new_data()  # noqa: F841
+                utils.readData(self)
 
-                while self.is_new_team_data():
-                    team_data = self.get_new_team_data()  # noqa: F841
-                    # Do something with team data
-
-                if self.is_new_ball_data():
-                    ball_data = self.get_new_ball_data()
+                if self.is_ball:
+                    if state == 1:
+                        utils.move_to(self,self.xb,self.yb+0.15)
+                        if abs(self.xb-self.xr) <0.01 and abs((self.yb+0.15)-self.yr) < 0.05 :
+                            state=2
+                    elif state ==2:
+                        utils.move_to(self,self.xb,self.yb)
+                        if abs(self.xb-self.xr) > 0.2 and abs(self.yb-self.yr) > 0.2 :
+                            state=2
                 else:
-                    # If the robot does not see the ball, stop motors
-                    self.left_motor.setVelocity(0)
-                    self.right_motor.setVelocity(0)
-                    continue
 
-                # Get data from compass
-                heading = self.get_compass_heading()  # noqa: F841
-
-                # Get GPS coordinates of the robot
-                robot_pos = self.get_gps_coordinates()  # noqa: F841
-
-                # Compute the speed for motors
-                direction = utils.get_direction(ball_data["direction"])
-
-                # If the robot has the ball right in front of it, go forward,
-                # rotate otherwise
-                if direction == 0:
-                    left_speed = 7
-                    right_speed = 7
-                else:
-                    left_speed = direction * 4
-                    right_speed = direction * -4
-
-                # Set the speed to motors
-                self.left_motor.setVelocity(left_speed)
-                self.right_motor.setVelocity(right_speed)
-
-                # Send message to team robots
-                self.send_data_to_team(self.player_id)
+                   utils.move_to(self,0.3,0.2,s=True)

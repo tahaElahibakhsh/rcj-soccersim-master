@@ -12,6 +12,6 @@ class MyRobot1(RCJSoccerRobot):
             if self.is_new_data():
                 utils.readData(self)
                 if self.is_ball:
-                    utils.move_to(self,self.xb,0.55)
+                    utils.move_to(self,self.xb,max(self.yb,0.55))
                 else:
                     utils.move_to(self,0,0.55,s=True)
