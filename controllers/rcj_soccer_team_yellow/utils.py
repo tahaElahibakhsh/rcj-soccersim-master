@@ -1,91 +1,99 @@
 import math
-import utils
-from rcj_soccer_robot import RCJSoccerRobot, TIME_STEP
+
+#this able robots to cummunicate
+def definitions(robot):
+    robot.heading=0
+    robot.xr=0
+    robot.yr=0
+    robot.xb=0
+    robot.yb=0
+    robot.is_ball=False
 
 
-def moveTo(robot, goal_x, goal_y):
-    gps = robot.get_gps_coordinates()
+def move_to (robot,x,y,s=False):
+#  head angle
     heading = math.degrees(robot.get_compass_heading())
 
-    xr, yr = gps[0], gps[1]
+# difference angle of head and ball 
+    a = math.degrees(math.atan2((robot.xr-x),(robot.yr-y)))
+    #e =>  how much the robot must rotate to face the target.
+    e= heading + a
 
-    a = math.degrees(math.atan2((xr - goal_x), -(yr - goal_y)))
-    e = heading - a
+    # print("h:",heading)
+    # print('a:',a)
+    # print('e:',e)
+  
+    if e > 180: e -= 360
+    if e < -180: e += 360
 
-    # نرمال‌سازی زاویه
-    if e > 180:
-        e -= 360
-    elif e < -180:
-        e += 360
 
-    # شرط رسیدن
-    if abs(xr - goal_x) < 0.01 and abs(yr - goal_y) < 0.01:
-        robot.left_motor.setVelocity(0)
-        robot.right_motor.setVelocity(0)
-        return True
+    if e> -90 and e < 90 :
+        right_speed =10+e*0.3
+        left_speed = 10-e*0.3
+    else:
+        if e> 0 :e -=180
+        else: e += 180
+        right_speed =-10+e*0.3
+        left_speed = -10-e*0.3
 
-    base_speed = 8     # کمتر از maxVelocity
-    k = 0.1
+    if right_speed > 10 : right_speed = 10    
+    if right_speed < -10 : right_speed = -10
+    if left_speed > 10 : left_speed = 10
+    if left_speed < -10 : left_speed = -10
 
-    left = base_speed - e * k
-    right = base_speed + e * k
-
-    # --- CLAMP قطعی ---
-    if left > 10:
-        left = 10
-    elif left < -10:
-        left = -10
-
-    if right > 10:
-        right = 10
-    elif right < -10:
-        right = -10
-
-    robot.left_motor.setVelocity(left)
-    robot.right_motor.setVelocity(right)
-
-    return False
-
+    if abs(robot.xr-x) < 0.01 and abs(robot.yr-y) < 0.01 and s :
+        stop(robot)
+    else:
+            
+        robot.right_motor.setVelocity(right_speed)
+        robot.left_motor.setVelocity(left_speed)
 
 def stop(robot):
     robot.right_motor.setVelocity(0)
-    robot.right_motor.setVelocity(0)
+    robot.left_motor.setVelocity(0)
 
+def readData(robot):
+    # robot exact location
+    gps =robot.get_gps_coordinates()
 
-def moveToBall(robot):
+    robot.heading = math.degrees(robot.get_compass_heading())
+
+    robot.xr = gps[0]
+    robot.yr = gps[1]
+
+    # reverse the x and y axis for yellow team
+    if robot.team =="Y":
+        robot.xr *= -1
+        robot.yr *= -1
+
     if robot.is_new_ball_data():
-        state = 1
-        gps = robot.get_gps_coordinates()
-        heading = math.degrees(robot.get_compass_heading())
-        xr, yr = gps[0], gps[1]
-
         ball_data = robot.get_new_ball_data()
-        ball_angle = math.degrees(math.atan2(ball_data["direction"][1], ball_data["direction"][0]))
-        ball_distance = abs(0.01666666/(abs(ball_data["direction"][2])/math.sqrt(1 - ball_data["direction"][2]**2)))
-        xb = -math.sin(math.radians(ball_angle + heading)) * ball_distance + xr
-        yb = math.cos(math.radians(ball_angle + heading)) * ball_distance + yr
-        if state == 1:
-            moveTo(robot, xb, yb - 0.07)
-            if abs(xb - xr)<0.01 and abs((yb-0.15)-yr)<0.01:
-                state == 2
-        elif state == 2:
-            moveTo(robot, xb, yb)
-            if abs(xb - xr)>0.15 or abs(yb - yr)>0.15:
-                state == 1
+        ball_angle = math.degrees(math.atan2(ball_data["direction"][1],ball_data["direction"][0]))
+        ball_distance= abs(0.01666666/(abs(ball_data["direction"][2])/math.sqrt(1-ball_data["direction"][2]**2)))
+
+        robot.xb = math.sin(math.radians(ball_angle+robot.heading))*ball_distance +robot.xr
+        robot.yb = -math.cos(math.radians(ball_angle+robot.heading))*ball_distance +robot.yr
+        
+        robot.is_ball =True
     else:
-        moveTo(robot,0,0)
+        robot.is_ball =False
+    robot.send_data_to_team({
+        'is_ball':robot.is_ball,
+        'xr':robot.xr,
+        'yr':robot.yr,
+        'xb':robot.xb,
+        'yb':robot.yb,
+        'id':robot.player_id
+    })
+        
+    # To notfy all robots whenever the ball is detected by any robot. 
+    while robot.is_new_team_data():
 
+        # print(robot.get_new_team_data())    //==>  {'robot_id': {'is_ball': True, 'xr': -0.25333272879690055, 'yr': 0.26441205057572287, 'xb': -0.14169967192514168, 'yb': 0.14789680353410498, 'id': 2}}
 
-def goalkeeping(robot):
-    if robot.is_new_ball_data():
-        gps = robot.get_gps_coordinates()
-        heading = math.degrees(robot.get_compass_heading())
-        xr, yr = gps[0], gps[1]
+        team_data = robot.get_new_team_data()['robot_id']
 
-        ball_data = robot.get_new_ball_data()
-        ball_angle = math.degrees(math.atan2(ball_data["direction"][1], ball_data["direction"][0]))
-        ball_distance = abs(0.01666666/(abs(ball_data["direction"][2])/math.sqrt(1 - ball_data["direction"][2]**2)))
-        xb = -math.sin(math.radians(ball_angle + heading)) * ball_distance + xr
-        yb = math.cos(math.radians(ball_angle + heading)) * ball_distance + yr
-
-        moveTo(robot, xb, -0.7)
+        if not robot.is_ball and team_data["is_ball"]:
+            robot.is_ball =True
+            robot.xb = team_data["xb"]
+            robot.yb = team_data["yb"]
